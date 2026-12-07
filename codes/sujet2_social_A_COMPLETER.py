@@ -32,10 +32,10 @@ from outils_communs import (
 )
 
 
-def construire_graphe():
-    """Construit le graphe non orienté à partir des CSV fournis (sans modifier les noms)."""
-    liens = charger_csv("g2_social_liens.csv")
-    noeuds = charger_csv("g2_social_noeuds.csv")
+def construire_graphe(fichier_liens="g2_social_liens.csv", fichier_noeuds="g2_social_noeuds.csv"):
+    """Construit un graphe non orienté à partir des CSV de comptes et de liens."""
+    liens = charger_csv(fichier_liens)
+    noeuds = charger_csv(fichier_noeuds)
     G = nx.Graph()  # lien mutuel : pas de direction
     G.add_nodes_from(noeuds["node"].astype(str))
     G.add_edges_from(zip(liens["source"].astype(str), liens["target"].astype(str)))
@@ -135,7 +135,7 @@ def detecter_communautes(G, df):
 def mesurer_etat_graphe(G, scenario):
     """Calcule un résumé chiffré d'un graphe pour la comparaison avant/après rupture."""
     composantes = sorted(nx.connected_components(G), key=len, reverse=True)
-    plus_grande = G.subgraph(composantes[0])
+    plus_grande = G.subgraph(composantes[0] if composantes else [])
     return {
         "scenario": scenario,
         "sommets": G.number_of_nodes(),
@@ -143,8 +143,10 @@ def mesurer_etat_graphe(G, scenario):
         "densite": round(nx.density(G), 4),
         "nb_composantes": len(composantes),
         "tailles_composantes": str([len(c) for c in composantes]),
-        "diametre_plus_grande_comp": nx.diameter(plus_grande),
-        "dist_moy_plus_grande_comp": round(nx.average_shortest_path_length(plus_grande), 4),
+        "diametre_plus_grande_comp": nx.diameter(plus_grande) if composantes else None,
+        "dist_moy_plus_grande_comp": (
+            round(nx.average_shortest_path_length(plus_grande), 4) if composantes else None
+        ),
         "nb_ponts": len(list(nx.bridges(G))),
         "nb_articulations": len(list(nx.articulation_points(G))),
     }
