@@ -87,3 +87,46 @@ bilan et le Top 5 dans un nouveau sous-dossier.
 Le deuxième réseau est défini dans `donnees/g2_social_demo_noeuds.csv` et
 `donnees/g2_social_demo_liens.csv`. Il comporte deux groupes de quatre comptes
 et 14 liens. Les deux liaisons entre groupes ont des extrémités distinctes.
+
+## 7. Maillage · audit de résilience
+
+Dans l'interface, ouvrez **Audit de résilience** sur le réseau intact ou après
+une modification. Choisissez **une ou deux ruptures simultanées** et comparez
+trois plans avec un budget d'un seul lien ajouté.
+
+- **Sans ajout** mesure le pire cas du réseau courant.
+- **Lien à comparer** évalue l'ajout que vous choisissez.
+- **Plan conseillé** maximise le nombre de paires encore joignables dans le pire
+  cas. À égalité sur deux ruptures, il favorise la meilleure garantie à une
+  rupture, puis le nombre de paires joignables avant panne et les identifiants
+  des comptes. L'interface conseille de conserver le réseau courant si le
+  score à l'horizon choisi et la connexité actuelle restent identiques.
+
+Une paire est joignable quand les deux comptes appartiennent à la même
+composante. L'audit teste toutes les combinaisons de liens pour le nombre de
+ruptures choisi, y compris les pannes où le nouveau lien est lui-même retiré.
+Le pire cas est calculé sur les liens du graphe courant. Le score est une
+garantie structurelle pour ces scénarios de retrait de liens.
+
+| Réseau | Ruptures | Sans ajout | Meilleur score avec un lien |
+|---|---:|---:|---:|
+| Sujet | 1 | 148 / 276 | 276 / 276 |
+| Sujet | 2 | 84 / 276 | 148 / 276 |
+| Deux liaisons | 1 | 28 / 28 | 28 / 28 |
+| Deux liaisons | 2 | 12 / 28 | 28 / 28 |
+
+Sélectionnez une ligne pour appliquer le renfort ou reproduire le pire cas sur
+la carte. Le comparatif s'exporte en CSV avec les liens retirés et le nombre
+d'essais. Sur le réseau du sujet, comparez par exemple l'ajout interne
+`S01–S03`, qui conserve la garantie de 148 paires à une rupture, avec
+`S01–S17`, qui porte cette garantie à 276 paires.
+
+Vérifier le calcul avec `python -m unittest discover -s tests`.
+
+## 8. Supports de soutenance
+
+- [Pitch Maillage en PowerPoint](Visuels_oral/Pitch_Maillage/Maillage_pitch_produit.pptx)
+  et [en PDF](Visuels_oral/Pitch_Maillage/Maillage_pitch_produit.pdf).
+- [Scénario de démonstration en trois minutes](Visuels_oral/Pitch_Maillage/Scenario_demo.md).
+- [Annexe de 13 visuels](Visuels_oral/Visuels_oral_reseau_social.pdf) et
+  [guide de présentation et de génération](Visuels_oral/Guide_oral.md).

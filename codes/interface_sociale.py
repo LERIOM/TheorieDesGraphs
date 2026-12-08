@@ -11,6 +11,7 @@ from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from matplotlib.figure import Figure
 from matplotlib.lines import Line2D
 
+from interface_audit import FenetreAudit
 from simulation_sociale import bilan, chemin_temoin, ponts, recommander_liens
 from sujet2_social_A_COMPLETER import calculer_centralites, construire_graphe, detecter_communautes
 
@@ -31,24 +32,32 @@ def nom_lien(lien):
 class Simulateur:
     def __init__(self, fenetre):
         self.fenetre = fenetre
-        fenetre.title("Connexité | Laboratoire de réseau social")
+        fenetre.title("Maillage | Diagnostic de connexité")
         fenetre.geometry("1200x790")
         fenetre.minsize(1000, 710)
 
         style = ttk.Style(fenetre)
         style.theme_use("clam")
+        style.configure(".", background="#f4f7f7", foreground="#102837", font=("Segoe UI", 9))
         style.configure("Titre.TLabel", font=("Segoe UI", 21, "bold"), foreground=BLEU)
         style.configure("TLabelframe.Label", font=("Segoe UI", 10, "bold"), foreground=BLEU)
-        style.configure("Treeview", rowheight=23)
+        style.configure("TButton", padding=(8, 5))
+        style.configure("Accent.TButton", background=BLEU, foreground="white", padding=(11, 6))
+        style.map("Accent.TButton", background=[("active", "#23719a"), ("disabled", "#dce6eb")],
+                  foreground=[("disabled", "#425c67")])
+        style.configure("Treeview", rowheight=26, fieldbackground="white")
+        style.configure("Treeview.Heading", background="#e5eef0", foreground=BLEU, font=("Segoe UI", 9, "bold"))
+        style.map("Treeview", background=[("selected", BLEU)], foreground=[("selected", "white")])
 
         cadre = ttk.Frame(fenetre, padding=16)
         cadre.pack(fill="both", expand=True)
         barre = ttk.Frame(cadre)
         barre.pack(fill="x", pady=(0, 12))
-        ttk.Label(barre, text="Connexité du réseau", style="Titre.TLabel").pack(side="left")
+        ttk.Label(barre, text="Maillage", style="Titre.TLabel").pack(side="left", padx=(0, 14))
         self.reseau = self.choix(barre, "Jeu de données", (RESEAU_SUJET, RESEAU_DEMO), self.charger, 31)
         ttk.Button(barre, text="Réinitialiser", command=self.reinitialiser).pack(side="right", padx=(8, 0))
         ttk.Button(barre, text="Exporter PNG et CSV", command=self.exporter).pack(side="right")
+        ttk.Button(barre, text="Audit de résilience", style="Accent.TButton", command=self.ouvrir_audit).pack(side="right", padx=(0, 8))
 
         corps = ttk.Frame(cadre)
         corps.pack(fill="both", expand=True)
@@ -150,6 +159,13 @@ class Simulateur:
         self.graphe = self.initial.copy()
         self.compte.set("")
         self.lien.set("")
+        self.actualiser()
+
+    def ouvrir_audit(self):
+        FenetreAudit(self.fenetre, self.graphe, self.reseau.get(), self.appliquer_audit)
+
+    def appliquer_audit(self, graphe):
+        self.graphe = graphe
         self.actualiser()
 
     def actualiser(self):
