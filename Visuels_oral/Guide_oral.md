@@ -1,7 +1,8 @@
 # Réseau social · visuels pour la soutenance
 
 Pour la présentation produit, commencez par le [pitch Maillage](Pitch_Maillage/Maillage_pitch_produit.pptx)
-et le [scénario de démo](Pitch_Maillage/Scenario_demo.md). Les visuels ci-dessous
+et suivez le [conducteur de 17 minutes](Conducteur_17_minutes.md), qui renvoie
+au [scénario de démo](Pitch_Maillage/Scenario_demo.md). Les visuels ci-dessous
 servent d’annexe technique.
 
 Le PDF rassemble les 13 visuels dans l’ordre du dossier `PNG`. Chaque PNG fait

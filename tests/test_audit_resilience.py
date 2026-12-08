@@ -8,10 +8,16 @@ import networkx as nx
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "codes"))
 from audit_resilience import auditer
-from sujet2_social_A_COMPLETER import construire_graphe
+from sujet2_social_A_COMPLETER import calculer_centralites, comparer_top5, construire_graphe
 
 
 class AuditResilienceTest(unittest.TestCase):
+    def test_entetes_du_top5_correspondent_aux_valeurs(self):
+        graphe, noeuds = construire_graphe()
+        _, top_degre, export = comparer_top5(calculer_centralites(graphe, noeuds))
+        self.assertListEqual(export["centralite_degre_du_top_degre"].tolist(), top_degre["centralite_degre"].tolist())
+        self.assertListEqual(export["intermediarite_du_top_degre"].tolist(), top_degre["centralite_intermediarite"].tolist())
+
     def test_scoring_projet(self):
         sujet, _ = construire_graphe()
         for horizon, avant, apres, interne in ((1, 148, 276, 148), (2, 84, 148, 84)):

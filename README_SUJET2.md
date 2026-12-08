@@ -125,8 +125,24 @@ Vérifier le calcul avec `python -m unittest discover -s tests`.
 
 ## 8. Supports de soutenance
 
+- [Rapport final du groupe 02](rapport/Rapport_Groupe02.pdf). Depuis la racine
+  du dépôt, `python rapport/generer_rapport.py` régénère le document.
 - [Pitch Maillage en PowerPoint](Visuels_oral/Pitch_Maillage/Maillage_pitch_produit.pptx)
   et [en PDF](Visuels_oral/Pitch_Maillage/Maillage_pitch_produit.pdf).
+- [Conducteur de l’exposé de 17 minutes](Visuels_oral/Conducteur_17_minutes.md).
 - [Scénario de démonstration en trois minutes](Visuels_oral/Pitch_Maillage/Scenario_demo.md).
 - [Annexe de 13 visuels](Visuels_oral/Visuels_oral_reseau_social.pdf) et
   [guide de présentation et de génération](Visuels_oral/Guide_oral.md).
+
+## 9. Archive de remise
+
+[Groupe02_Projet_Graphes.zip](Groupe02_Projet_Graphes.zip) rassemble le rapport,
+le code, les CSV, les figures, les résultats et les supports de soutenance.
+Pour reconstruire l’archive depuis le dépôt, exécuter les commandes suivantes
+après l’installation des dépendances.
+
+```powershell
+python codes/sujet2_social_A_COMPLETER.py
+python rapport/generer_rapport.py
+python rapport/creer_archive.py
+```
