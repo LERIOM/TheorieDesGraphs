@@ -96,8 +96,8 @@ def comparer_top5(df):
         "degre_du_top_inter": top5_inter["degre"],
         "node_top_degre": top5_degre["node"],
         "degre": top5_degre["degre"],
-        "intermediarite_du_top_degre": top5_degre["centralite_degre"],
-        "inter_du_top_degre": top5_degre["centralite_intermediarite"],
+        "centralite_degre_du_top_degre": top5_degre["centralite_degre"],
+        "intermediarite_du_top_degre": top5_degre["centralite_intermediarite"],
     })
     return top5_inter, top5_degre, comparaison
 

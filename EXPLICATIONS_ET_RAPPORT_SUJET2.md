@@ -1,6 +1,6 @@
 # Explications détaillées & Base de rapport — Sujet 2 (Réseau social et vulnérabilité structurelle)
 
-Ce document explique **tout le raisonnement méthodologique** appliqué pour compléter [codes/sujet2_social_A_COMPLETER.py](file:///c:/Users/Timot/ecole/TheorieDesGraphs/codes/sujet2_social_A_COMPLETER.py), puis fournit une **trame complète de rapport** alignée sur le *Modèle de rapport — Projet Graphes* et les limites scientifiques de l'énoncé.
+Ce document explique **le raisonnement méthodologique** appliqué pour compléter [le script d’analyse](codes/sujet2_social_A_COMPLETER.py). Le [rapport final de remise](rapport/Rapport_Groupe02.pdf) développe aussi le deuxième réseau et l’audit de résilience.
 
 ---
 
@@ -116,4 +116,4 @@ Les comptes **`S08`, `S09`, `S16`, `S17`** et les liens **`S08–S09` et `S16–
 * Cette commande crée automatiquement :
   * les 4 figures dans `figures/` (`sujet2_graphe_initial.png`, `sujet2_reseau_annote.png`, `sujet2_comparaison_centralites.png`, `sujet2_rupture_lien.png`) ;
   * les 4 tableaux dans `resultats/` (`sujet2_centralites.csv`, `sujet2_top5_comparaison.csv`, `sujet2_comparaison_rupture.csv`, `sujet2_communautes_comparaison.csv`).
-* Voir aussi [README_SUJET2.md](file:///c:/Users/Timot/ecole/TheorieDesGraphs/README_SUJET2.md).
+* Voir aussi le [README d’exécution](README_SUJET2.md).
