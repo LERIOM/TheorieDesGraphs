@@ -46,3 +46,87 @@ Et génère automatiquement :
 * Les données sont **entièrement synthétiques** (comptes et liens fictifs).
 * Le graphe est modélisé comme **non orienté et non pondéré** (liens mutuels sans intensité ni date).
 * La colonne `communaute_simulee` décrit l'origine synthétique des données et ne constitue pas une vérité sociale ; elle n'est pas utilisée par les algorithmes.
+
+## 6. Simulateur interactif
+
+Lancer l'interface depuis la racine du dépôt. Elle utilise Tkinter, inclus avec
+l'installateur Python standard sous Windows.
+
+```powershell
+python codes/interface_sociale.py
+```
+
+Choisissez le réseau du sujet ou le réseau **Deux liaisons**. La carte de gauche
+montre l'état au départ et la carte de droite montre les modifications, avec
+les mêmes positions. Cliquez sur un compte pour consulter ses voisins et ses
+centralités, ou sur un lien pour le sélectionner, puis utilisez le bouton de
+retrait. Les listes permettent les mêmes opérations. **Réinitialiser** rétablit
+le graphe de départ.
+
+Les listes **De** et **À** fixent les comptes témoins. Le bilan affiche le plus
+court chemin, le nombre de sauts, les tailles des composantes et les comptes
+isolés. Le Top 5 de l'état simulé se trie par degré ou par intermédiarité. Le
+bouton **Communautés** compare les groupes simulés et les groupes détectés
+par Louvain dans le réseau initial.
+
+**Renforcer le réseau** évalue les liens absents. Les suggestions sont classées
+par nombre de composantes restantes, puis par nombre de ponts restants. La
+fiche de chaque suggestion indique quels ponts deviennent redondants. Le
+bouton **Exporter PNG et CSV** enregistre la carte comparative annotée, le
+bilan et le Top 5 dans un nouveau sous-dossier.
+
+### Démo reproductible
+
+| Réseau | Action depuis l'état initial | Composantes | Trajet témoin |
+|---|---|---|---|
+| Sujet | Retirer `S08–S09` | 16 et 8 comptes | `S08 → S09` devient impossible |
+| Sujet | Tester le premier lien suggéré, puis retirer `S08–S09` | 24 comptes | Le trajet reste possible |
+| Deux liaisons | Retirer `A1–B1` | 8 comptes | `A1 → B1` passe de 1 à 3 sauts, via `A2` et `B2` |
+| Deux liaisons | Retirer `A1–B1` et `A2–B2` | 4 et 4 comptes | `A1 → B1` devient impossible |
+
+Le deuxième réseau est défini dans `donnees/g2_social_demo_noeuds.csv` et
+`donnees/g2_social_demo_liens.csv`. Il comporte deux groupes de quatre comptes
+et 14 liens. Les deux liaisons entre groupes ont des extrémités distinctes.
+
+## 7. Maillage · audit de résilience
+
+Dans l'interface, ouvrez **Audit de résilience** sur le réseau intact ou après
+une modification. Choisissez **une ou deux ruptures simultanées** et comparez
+trois plans avec un budget d'un seul lien ajouté.
+
+- **Sans ajout** mesure le pire cas du réseau courant.
+- **Lien à comparer** évalue l'ajout que vous choisissez.
+- **Plan conseillé** maximise le nombre de paires encore joignables dans le pire
+  cas. À égalité sur deux ruptures, il favorise la meilleure garantie à une
+  rupture, puis le nombre de paires joignables avant panne et les identifiants
+  des comptes. L'interface conseille de conserver le réseau courant si le
+  score à l'horizon choisi et la connexité actuelle restent identiques.
+
+Une paire est joignable quand les deux comptes appartiennent à la même
+composante. L'audit teste toutes les combinaisons de liens pour le nombre de
+ruptures choisi, y compris les pannes où le nouveau lien est lui-même retiré.
+Le pire cas est calculé sur les liens du graphe courant. Le score est une
+garantie structurelle pour ces scénarios de retrait de liens.
+
+| Réseau | Ruptures | Sans ajout | Meilleur score avec un lien |
+|---|---:|---:|---:|
+| Sujet | 1 | 148 / 276 | 276 / 276 |
+| Sujet | 2 | 84 / 276 | 148 / 276 |
+| Deux liaisons | 1 | 28 / 28 | 28 / 28 |
+| Deux liaisons | 2 | 12 / 28 | 28 / 28 |
+
+Sélectionnez une ligne pour appliquer le renfort ou reproduire le pire cas sur
+la carte. Le comparatif s'exporte en CSV avec les liens retirés et le nombre
+d'essais. Sur le réseau du sujet, comparez par exemple l'ajout interne
+`S01–S03`, qui conserve la garantie de 148 paires à une rupture, avec
+`S01–S17`, qui porte cette garantie à 276 paires.
+
+Vérifier le calcul avec `python -m unittest discover -s tests`.
+
+## 8. Supports de soutenance
+
+- [Pitch Maillage en PowerPoint](Visuels_oral/Pitch_Maillage/Maillage_pitch_produit.pptx)
+  et [en PDF](Visuels_oral/Pitch_Maillage/Maillage_pitch_produit.pdf).
+- [Scénario de démonstration en trois minutes](Visuels_oral/Pitch_Maillage/Scenario_demo.md).
+- [Annexe de 13 visuels](Visuels_oral/Visuels_oral_reseau_social.pdf) et
+  [guide de présentation et de génération](Visuels_oral/Guide_oral.md).
